@@ -1,0 +1,6 @@
+{
+  "name": "dupe dobe",
+  "description": "The futuristic social media ecosystem by dupdot. A next-generation AI-powered platform for creators, communities, and digital explorers.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public profile for dupe dobe users",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "Unique username" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "photoURL": { "type": "string", "description": "Avatar URL" },
+        "bio": { "type": "string", "description": "User biography" },
+        "isCreator": { "type": "boolean", "description": "Creator status" },
+        "socialScore": { "type": "integer", "description": "User engagement score" },
+        "mood": { "type": "string", "description": "Current status/mood" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "badgeIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["username", "displayName", "photoURL", "socialScore", "followersCount", "followingCount", "createdAt"]
+    },
+    "Post": {
+      "title": "Social Post",
+      "description": "Feed content (image, video, etc.)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["image", "video", "text", "ai-generated", "audio"] },
+        "contentUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["userId", "type", "caption", "likesCount", "commentsCount", "sharesCount", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Temporary 24h disappearing content",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contentUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "createdAt": { "type": "integer" },
+        "expireAt": { "type": "integer" }
+      },
+      "required": ["userId", "contentUrl", "type", "createdAt", "expireAt"]
+    },
+    "Chat": {
+      "title": "Chat Room",
+      "description": "Private or group messaging channel",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "integer" },
+        "type": { "type": "string", "enum": ["private", "group"] }
+      },
+      "required": ["participants", "updatedAt", "type"]
+    },
+    "Message": {
+      "title": "ChatMessage",
+      "description": "Individual message in a chat",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "video", "voice", "file"] },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["senderId", "type", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Global feed posts"
+    },
+    "/stories/{storyId}": {
+      "schema": "Story",
+      "description": "Active stories"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Messaging threads"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a chat"
+    }
+  }
+}
